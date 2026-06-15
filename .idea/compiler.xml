@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <bytecodeTargetLevel>
+      <module name="keycloak" target="24" />
+      <module name="keycloak.main" target="24" />
+      <module name="keycloak.test" target="24" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="config-server" options="-parameters" />
+      <module name="config-server.main" options="-parameters" />
+      <module name="config-server.test" options="-parameters" />
+      <module name="eureka" options="-parameters" />
+      <module name="eureka.main" options="-parameters" />
+      <module name="eureka.test" options="-parameters" />
+      <module name="gateway" options="-parameters" />
+      <module name="gateway.main" options="-parameters" />
+      <module name="gateway.test" options="-parameters" />
+      <module name="media" options="-parameters" />
+      <module name="media.main" options="-parameters" />
+      <module name="media.test" options="-parameters" />
+      <module name="message" options="-parameters" />
+      <module name="message.main" options="-parameters" />
+      <module name="message.test" options="-parameters" />
+      <module name="post" options="-parameters" />
+      <module name="post.main" options="-parameters" />
+      <module name="post.test" options="-parameters" />
+      <module name="search" options="-parameters" />
+      <module name="search.main" options="-parameters" />
+      <module name="search.test" options="-parameters" />
+      <module name="user" options="-parameters" />
+      <module name="user.main" options="-parameters" />
+      <module name="user.test" options="-parameters" />
+    </option>
+  </component>
+</project>
