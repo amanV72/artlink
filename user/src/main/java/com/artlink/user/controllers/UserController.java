@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("api/users")
+@RequestMapping("/api/users")
 @Slf4j
 public class UserController {
 
@@ -52,8 +52,15 @@ public class UserController {
     }
 
 
+    @PutMapping("/update")
+    public ResponseEntity<UserResponse> updateUser(@RequestHeader("X-User-ID") String id, @RequestBody UpdateUserRequest user) {
+        UserResponse response = userService.updateUser(id, user);
+        return  ResponseEntity.ok(response) ;
+    }
+
+    /// Only for testing
     @PutMapping("/{id}")
-    public ResponseEntity<UserResponse> updateUser(@PathVariable String id, @RequestBody UpdateUserRequest user) {
+    public ResponseEntity<UserResponse> updateUsertest(@PathVariable String id, @RequestBody UpdateUserRequest user) {
         UserResponse response = userService.updateUser(id, user);
         return  ResponseEntity.ok(response) ;
     }

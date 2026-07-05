@@ -3,15 +3,19 @@ package com.artlink.post.services;
 import com.artlink.post.dtos.MediaDto;
 import com.artlink.post.dtos.PostRequestDto;
 import com.artlink.post.dtos.PostResponseDto;
+import com.artlink.post.kafka.dto.PostResponseEvent;
 import com.artlink.post.models.Media;
 import com.artlink.post.models.Post;
 import com.artlink.post.repo.PostRepo;
-import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.jspecify.annotations.Nullable;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.mongodb.core.FindAndModifyOptions;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,9 +26,8 @@ import java.util.List;
 public class PostService {
 
     private final PostRepo postRepo;
-
-    @Autowired
-    private org.springframework.data.mongodb.core.MongoTemplate mongoTemplate;
+    private final MongoTemplate mongoTemplate;
+    private final StreamBridge streamBridge;
 
 
     public Post mapToPost(PostRequestDto requestDto, String userId) {
@@ -67,11 +70,13 @@ public class PostService {
 
 
     public void createPost(PostRequestDto requestDto, String userId) {
-        System.out.println("Request is: "+requestDto);
         Post post = mapToPost(requestDto, userId);
-        log.info("Before saved is: {}", post.getUserId());
+        log.info("Creating post for userId: {}", userId);
         Post saved = postRepo.save(post);
-        log.info("After saved is: {}", saved.getUserId());
+        log.info("Post created: {}", saved.getId());
+
+        // Publish to Kafka for Search Service indexing
+        publishPostEvent(saved);
     }
 
     public PostResponseDto getPostById(String postId) {
@@ -99,5 +104,65 @@ public class PostService {
         return posts
                 .stream()
                 .map(this::mapToPostResponse).toList();
+    }
+
+    /**
+     * Atomically increment likeCount and return the updated Post.
+     * Uses findAndModify to avoid a separate read after update.
+     */
+    public Post incrementLikeCount(String postId) {
+        Query query = Query.query(Criteria.where("id").is(postId));
+        Update update = new Update().inc("likeCount", 1);
+        Post updated = mongoTemplate.findAndModify(query, update,
+                FindAndModifyOptions.options().returnNew(true), Post.class);
+        log.info("Incremented likeCount for post {}", postId);
+        return updated;
+    }
+
+    /**
+     * Atomically decrement likeCount and return the updated Post.
+     */
+    public Post decrementLikeCount(String postId) {
+        Query query = Query.query(Criteria.where("id").is(postId));
+        Update update = new Update().inc("likeCount", -1);
+        Post updated = mongoTemplate.findAndModify(query, update,
+                FindAndModifyOptions.options().returnNew(true), Post.class);
+        log.info("Decremented likeCount for post {}", postId);
+        return updated;
+    }
+
+    /**
+     * Atomically update commentCount by delta and return the updated Post.
+     */
+    public Post updateCommentCount(String postId, int delta) {
+        Query query = Query.query(Criteria.where("id").is(postId));
+        Update update = new Update().inc("commentCount", delta);
+        Post updated = mongoTemplate.findAndModify(query, update,
+                FindAndModifyOptions.options().returnNew(true), Post.class);
+        log.info("Updated commentCount for post {} by delta {}", postId, delta);
+        return updated;
+    }
+
+    /**
+     * Publish a post snapshot to Kafka for Search Service indexing.
+     * The Search Service uses the post's MongoDB ID as the ES document ID,
+     * so save() always upserts — no duplicates.
+     */
+    public void publishPostEvent(Post post) {
+        if (post == null) {
+            log.warn("Cannot publish event for null post");
+            return;
+        }
+        PostResponseEvent event = new PostResponseEvent(
+                post.getId(),
+                post.getUserId(),
+                post.getCaption(),
+                post.getTags(),
+                post.getLikeCount(),
+                post.getCommentCount(),
+                post.getCreatedAt()
+        );
+        streamBridge.send("postEvent-out-0", event);
+        log.info("Published post event to Kafka: postId={}", post.getId());
     }
 }

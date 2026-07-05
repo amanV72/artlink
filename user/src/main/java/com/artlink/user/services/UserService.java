@@ -9,11 +9,12 @@ import com.artlink.user.models.Skills;
 import com.artlink.user.models.User;
 import com.artlink.user.repositories.ArtCategoryRepo;
 import com.artlink.user.repositories.UserRepo;
-import jakarta.transaction.Transactional;
+
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
 import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,6 +35,7 @@ public class UserService {
         response.setUsername(user.getUsername());
         response.setFullName(user.getFullName());
         response.setBio(user.getBio());
+        response.setStars(user.getStars());
         if(user.getArtCategory()!=null){
             response.setCategory(user.getArtCategory().getName());
         }
@@ -172,5 +174,44 @@ public class UserService {
                     return response;
                 }).toList();
 
+    }
+
+    public void incrementStarCount(String receiverId) {
+        userRepo.incrementStars(receiverId);
+    }
+    public void decrementStarCount(String receiverId) {
+        userRepo.decrementStars(receiverId);
+    }
+
+    public void incrementFollowerCount(String followingId) {
+        int updated=userRepo.incrementFollowersCount(followingId);
+        if (updated == 0) {
+            throw new RuntimeException("User not found");
+        }
+    }
+
+    public void incrementFollowingCount(String followerId) {
+        int updated=userRepo.incrementFollowingCount(followerId);
+        if (updated == 0) {
+            throw new RuntimeException("User not found");
+        }
+    }
+
+    public void decrementFollowerCount(String followingId) {
+        int updated=userRepo.decrementFollowersCount(followingId);
+        if (updated == 0) {
+            throw new RuntimeException("User not found");
+        }
+    }
+
+    public void decrementFollowingCount(String followerId) {
+        int updated=userRepo.decrementFollowingCount(followerId);
+        if (updated == 0) {
+            throw new RuntimeException("User not found");
+        }
+    }
+
+    public boolean existsByKeycloakId(String followingId) {
+        return userRepo.existsByKeycloakId(followingId);
     }
 }

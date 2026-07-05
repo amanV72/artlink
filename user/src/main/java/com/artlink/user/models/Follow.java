@@ -21,9 +21,9 @@ public class Follow {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long followerId;
+    private String followerId;
 
-    private Long followingId;
+    private String followingId;
 
     @CreatedDate
     private LocalDateTime createdAt;

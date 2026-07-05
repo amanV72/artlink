@@ -39,10 +39,10 @@ public class User {
     private Boolean isVerified= false;
     private Boolean isActive=true;
 
+    private Integer stars=0;
     private Integer followersCount=0;
     private Integer followingCount=0;
     private Integer postsCount=0;
-
 
     @OneToMany(mappedBy = "user",cascade = CascadeType.ALL,orphanRemoval = true)
     private List<Skills> skillsList;

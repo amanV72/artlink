@@ -16,6 +16,7 @@ public class UserResponse {
     private String fullName;
     private String bio;
     private String category;
+    private Integer stars;
     private String profilePicture;
     private String portfolioUrl;
     private Integer followersCount;

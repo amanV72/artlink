@@ -3,6 +3,7 @@ package com.artlink.gateway.security;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.convert.converter.Converter;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
@@ -25,11 +26,19 @@ public class SecurityConfig {
         return http
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(authorizeExchangeSpec -> authorizeExchangeSpec
+                        .pathMatchers(HttpMethod.POST,"/api/users")
+                        .permitAll()
                         .pathMatchers("/api/posts/**").hasRole("USER")
                         .pathMatchers("/api/media/**").hasRole("USER")
                         .pathMatchers("/api/search/**").hasRole("USER")
+                        .pathMatchers("/api/likes/**").hasRole("USER")
+                        .pathMatchers("/api/comments/**").hasRole("USER")
+                        .pathMatchers("/api/gamification/**").hasRole("USER")
                         .pathMatchers("/api/users/**").hasRole("USER")
+                        .pathMatchers("/api/admin/**").hasRole("ADMIN")
                         .pathMatchers("/api/message/**").hasRole("USER")
+                        .pathMatchers("/ws/**")
+                        .authenticated()
                         .anyExchange().authenticated())
                 .oauth2ResourceServer(oauth-> oauth.jwt(jwt->jwt.jwtAuthenticationConverter(grantedAuthoritiesExtractor())))
                 .build();

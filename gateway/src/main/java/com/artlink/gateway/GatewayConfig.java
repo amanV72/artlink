@@ -11,13 +11,13 @@ import reactor.core.publisher.Mono;
 
 @Configuration
 public class GatewayConfig {
-    @Bean
-    public RedisRateLimiter redisRateLimiter() {
-        return new RedisRateLimiter(
-                10,
-                20,
-                1);
-    }
+//    @Bean
+//    public RedisRateLimiter redisRateLimiter() {
+//        return new RedisRateLimiter(
+//                10,
+//                20,
+//                1);
+//    }
 
     //    @Bean
 //    public KeyResolver hostNameKeyResolver(){
@@ -38,47 +38,39 @@ public class GatewayConfig {
         return routeLocatorBuilder.routes()
                 .route("post-service", r -> r
                         .path("/api/posts/**")
-                        .filters(f -> f.retry(retryConfig -> retryConfig
-                                        .setRetries(10)
-                                        .setMethods(HttpMethod.GET)
-                                )
-                                .requestRateLimiter(config -> config
-                                        .setRateLimiter(redisRateLimiter())
-                                        .setKeyResolver(userKeyResolver())
-                                )
-                                .circuitBreaker(config -> config
-                                        .setName("ecomBreaker")
-                                        .setFallbackUri("forward:/fallback/posts")
-                                ))
                         .uri("lb://POST-SERVICE")
                 )
                 .route("media-service",r->r
                         .path("/api/media/**")
-//                        .filters(f-> f.circuitBreaker(config -> config
-//                                .setName("ecomBreaker")
-//                                .setFallbackUri("forward:/fallback/inventory")
-//                        ))
                         .uri("lb://MEDIA-SERVICE")
                 )
                 .route("user-service", r -> r
-                        .path("/api/users/**")
-                        .filters(f -> f.circuitBreaker(config -> config
-                                .setName("ecomBreaker")
-                                .setFallbackUri("forward:/fallback/user")
-                        ))
+                        .path("/api/users/**","/api/admin/**")
                         .uri("lb://USER-SERVICE")
                 )
                 .route("search-service",r->r
                         .path("/api/search/**")
                         .uri("lb://SEARCH-SERVICE")
                 )
+                .route("like-service", r -> r
+                        .path("/api/likes/**")
+                        .uri("lb://LIKE-SERVICE")
+                )
+                .route("comment-service", r -> r
+                        .path("/api/comments/**")
+                        .uri("lb://COMMENT-SERVICE")
+                )
+                .route("gamification-service", r -> r
+                        .path("/api/gamification/**")
+                        .uri("lb://GAMIFICATION-SERVICE")
+                )
                 .route("message-service", r -> r
                         .path("/api/message/**")
-                        .filters(f -> f.circuitBreaker(config -> config
-                                .setName("ecomBreaker")
-                                .setFallbackUri("forward:/fallback/message")
-                        ))
                         .uri("lb://MESSAGE-SERVICE")
+                )
+                .route("message-ws", r -> r
+                        .path("/ws")
+                        .uri("lb:ws://MESSAGE-SERVICE")
                 )
                 .build();
     }

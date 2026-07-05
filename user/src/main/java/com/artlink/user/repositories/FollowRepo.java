@@ -6,4 +6,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface FollowRepo extends JpaRepository<Follow,Long> {
+
+    boolean existsByFollowerIdAndFollowingId(String followerId, String followingId);
+    void deleteByFollowerIdAndFollowingId(String followerId, String followingId);
 }

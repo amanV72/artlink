@@ -1,5 +1,6 @@
 package com.artlink.search.controllers;
 
+import com.artlink.search.dto.PostSearchResponseDto;
 import com.artlink.search.dto.UserResponseDto;
 import com.artlink.search.service.SearchService;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +29,12 @@ public class SearchController {
     @GetMapping("/users")
     public ResponseEntity<List<UserResponseDto>> perfectSearch(@RequestParam String q){
         return ResponseEntity.ok(searchService.searchUser(q));
+    }
+
+    @GetMapping("/posts")
+    public ResponseEntity<List<PostSearchResponseDto>> searchPosts(@RequestParam String q){
+        log.info("Post search query: {}", q);
+        return ResponseEntity.ok(searchService.searchPosts(q));
     }
 
 }

@@ -9,6 +9,23 @@ spring:
     username: ${MONGO_USER}
     password: ${MONGO_PASS}
     authentication-database: admin
+  cloud:
+    function:
+      definition: postLikeEvent;postCommentEvent
+    stream:
+      bindings:
+        postLikeEvent-in-0:
+          destination: post-like-events
+          content-type: application/json
+        postCommentEvent-in-0:
+          destination: post-comment-events
+          content-type: application/json
+        postEvent-out-0:
+          destination: post-events
+          content-type: application/json
+      kafka:
+        binder:
+          brokers: localhost:9092
 
 eureka:
   client:

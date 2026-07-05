@@ -18,6 +18,9 @@ spring:
         userAdded-out-0:
           destination: user-added
           content-type: application/json
+        starEvent-out-0:
+          destination: star-events
+          content-type: application/json
       kafka:
         binder:
           brokers: localhost:9092
@@ -38,4 +41,4 @@ keycloak:
     server-url: http://localhost:8440
     realm: artlink-app
     client-id: admin-cli
-    client-uuid: a4932992-798c-4a7b-8296-1ff127a69fd4
+    client-uuid: 9597f6be-e59a-45c3-8928-6369917447d0
