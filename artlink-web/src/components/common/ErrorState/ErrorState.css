@@ -1,0 +1,13 @@
+.artlink-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-10);
+  color: var(--color-error);
+  text-align: center;
+}
+
+.artlink-error p {
+  color: var(--color-text-secondary);
+}

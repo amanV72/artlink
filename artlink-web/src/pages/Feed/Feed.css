@@ -1,0 +1,20 @@
+.page-title {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--space-5);
+}
+
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.feed-suggest {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.feed-suggest h3 {
+  font-size: var(--font-size-lg);
+}

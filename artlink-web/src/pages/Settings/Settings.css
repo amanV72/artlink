@@ -1,0 +1,37 @@
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-width: 520px;
+}
+
+.settings-form section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.settings-form h2 {
+  font-size: var(--font-size-lg);
+}
+
+.settings-form label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.settings-check {
+  flex-direction: row !important;
+  align-items: center;
+}
+
+.settings-check input {
+  width: auto;
+}
+
+.settings-saved {
+  color: var(--color-success);
+}

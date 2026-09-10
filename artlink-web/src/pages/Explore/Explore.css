@@ -1,0 +1,26 @@
+.explore__lede {
+  margin-bottom: var(--space-4);
+}
+
+.explore__search {
+  margin-bottom: var(--space-6);
+  max-width: 520px;
+}
+
+.explore__artists {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.explore__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.explore__categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-3);
+}

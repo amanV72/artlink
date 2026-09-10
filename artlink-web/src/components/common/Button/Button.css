@@ -1,0 +1,92 @@
+.artlink-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.artlink-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Variants */
+.artlink-button--primary {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+}
+.artlink-button--primary:hover:not(:disabled) {
+  background: var(--gradient-primary-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.artlink-button--secondary {
+  background: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+.artlink-button--secondary:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  border-color: var(--color-primary);
+}
+
+.artlink-button--ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: none;
+}
+.artlink-button--ghost:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.artlink-button--outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+.artlink-button--outline:hover:not(:disabled) {
+  background: rgba(139, 92, 246, 0.1);
+}
+
+/* Sizes */
+.artlink-button--sm {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+  height: 32px;
+}
+.artlink-button--md {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-md);
+  height: 40px;
+}
+.artlink-button--lg {
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--font-size-lg);
+  height: 48px;
+}
+
+/* Utilities */
+.artlink-button--full-width {
+  width: 100%;
+}
+
+/* Loading Spinner */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: currentColor;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

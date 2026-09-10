@@ -1,0 +1,80 @@
+.artlink-avatar-container {
+  position: relative;
+  display: inline-block;
+  border-radius: var(--radius-full);
+}
+
+.artlink-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  background-color: var(--color-surface-elevated);
+}
+
+.artlink-avatar--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-bold);
+  font-size: 0.9em;
+  background: var(--color-border);
+}
+
+/* Sizes */
+.artlink-avatar-container--sm { width: 32px; height: 32px; }
+.artlink-avatar-container--md { width: 48px; height: 48px; }
+.artlink-avatar-container--lg { width: 64px; height: 64px; }
+.artlink-avatar-container--xl { width: 96px; height: 96px; }
+
+/* Level Badge */
+.artlink-avatar-level-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-bg);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  z-index: 2;
+}
+
+.artlink-avatar-container--sm .artlink-avatar-level-badge {
+  width: 16px;
+  height: 16px;
+  font-size: 8px;
+  bottom: -2px;
+  right: -2px;
+}
+
+.artlink-avatar-container--xl .artlink-avatar-level-badge {
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+  bottom: 0;
+  right: 0;
+  border-width: 3px;
+}
+
+/* Level Border Colors */
+.artlink-avatar-container[class*="--level-"] {
+  padding: 2px;
+}
+
+.artlink-avatar-container--level-1 { background: var(--level-spark); }
+.artlink-avatar-container--level-2 { background: var(--level-rising); }
+.artlink-avatar-container--level-3 { background: var(--level-creator); }
+.artlink-avatar-container--level-4 { background: var(--level-artisan); }
+.artlink-avatar-container--level-5 { background: var(--level-prodigy); }
+.artlink-avatar-container--level-6 { background: var(--level-virtuoso); }
+.artlink-avatar-container--level-7 { background: var(--level-luminary); }
+.artlink-avatar-container--level-8 { background: var(--level-icon); }

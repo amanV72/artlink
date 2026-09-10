@@ -1,0 +1,25 @@
+.comment-item {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+}
+
+.comment-item--reply {
+  padding-left: var(--space-8);
+}
+
+.comment-item__meta {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  font-size: var(--font-size-sm);
+}
+
+.comment-item__meta span {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+.comment-item p {
+  color: var(--color-text-primary);
+}

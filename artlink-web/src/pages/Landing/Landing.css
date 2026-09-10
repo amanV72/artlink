@@ -1,0 +1,1912 @@
+/* =========================================================
+   ARTLINK LANDING PAGE
+========================================================= */
+
+.artlink-page,
+.artlink-page *,
+.artlink-page *::before,
+.artlink-page *::after {
+  box-sizing: border-box;
+}
+
+.artlink-page {
+  --purple: #8b5cf6;
+  --purple-light: #a78bfa;
+  --cyan: #22d3ee;
+
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  overflow-x: hidden;
+
+  background: #07070b;
+  color: #f8fafc;
+
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.artlink-page a {
+  color: inherit;
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.artlink-page::before {
+  content: "";
+
+  position: absolute;
+
+  top: -320px;
+  left: 50%;
+
+  width: 900px;
+  height: 700px;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(124, 58, 237, 0.22),
+      rgba(124, 58, 237, 0.08) 40%,
+      transparent 70%
+    );
+
+  filter: blur(30px);
+
+  pointer-events: none;
+}
+
+.artlink-page::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0.045;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.7) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.7) 1px,
+      transparent 1px
+    );
+
+  background-size: 80px 80px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      black,
+      transparent 65%
+    );
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.al-nav {
+  position: relative;
+  z-index: 50;
+
+  width:
+    min(
+      1180px,
+      calc(100% - 48px)
+    );
+
+  height: 80px;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.al-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  text-decoration: none;
+
+  font-size: 21px;
+  font-weight: 800;
+
+  letter-spacing: -0.04em;
+}
+
+.al-logo {
+  width: 37px;
+  height: 37px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #8b5cf6,
+      #06b6d4
+    );
+
+  color: white;
+
+  font-weight: 900;
+
+  box-shadow:
+    0 8px 30px
+    rgba(124, 58, 237, 0.35);
+}
+
+.al-brand-text {
+  color: #a78bfa;
+}
+
+.al-nav-links {
+  display: flex;
+  align-items: center;
+
+  gap: 34px;
+
+  margin-left: auto;
+  margin-right: 70px;
+}
+
+.al-nav-links a {
+  color:
+    rgba(255, 255, 255, 0.48);
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    color 0.2s ease;
+}
+
+.al-nav-links a:hover {
+  color: white;
+}
+
+.al-nav-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+}
+
+.al-login {
+  color:
+    rgba(255, 255, 255, 0.6);
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.al-login:hover {
+  color: white;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.al-hero {
+  position: relative;
+  z-index: 2;
+
+  width:
+    min(
+      1180px,
+      calc(100% - 48px)
+    );
+
+  min-height: 610px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.95fr)
+    minmax(0, 1.05fr);
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+.al-hero-copy {
+  position: relative;
+  z-index: 10;
+}
+
+.al-eyebrow {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 27px;
+
+  padding: 8px 13px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.1);
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+
+  color:
+    rgba(255, 255, 255, 0.56);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+}
+
+.al-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background:
+    var(--purple-light);
+
+  box-shadow:
+    0 0 14px
+    rgba(167, 139, 250, 0.9);
+
+  animation:
+    al-pulse 2s infinite;
+}
+
+@keyframes al-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* =========================================================
+   HERO TITLE
+========================================================= */
+
+.al-hero-title {
+  max-width: 680px;
+
+  margin: 0 0 28px;
+
+  display: flex;
+  flex-direction: column;
+
+  font-size:
+    clamp(4rem, 6.4vw, 6.4rem);
+
+  line-height: 0.86;
+
+  letter-spacing: -0.075em;
+
+  font-weight: 800;
+}
+
+.al-outline {
+  color: transparent;
+
+  -webkit-text-stroke:
+    1.2px
+    rgba(255, 255, 255, 0.45);
+}
+
+.al-gradient {
+  background:
+    linear-gradient(
+      105deg,
+      #a78bfa,
+      #8b5cf6 40%,
+      #22d3ee
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+.al-description {
+  max-width: 535px;
+
+  margin: 0 0 32px;
+
+  color:
+    rgba(255, 255, 255, 0.53);
+
+  font-size: 16px;
+
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   HERO ACTIONS
+========================================================= */
+
+.al-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 22px;
+
+  flex-wrap: wrap;
+}
+
+.al-actions a {
+  text-decoration: none;
+}
+
+.al-secondary {
+  color:
+    rgba(255, 255, 255, 0.43);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-decoration: none;
+}
+
+.al-secondary:hover {
+  color: white;
+}
+
+.al-arrow {
+  display: inline-block;
+
+  margin-left: 8px;
+
+  transition:
+    transform 0.2s ease;
+}
+
+.al-actions a:hover .al-arrow {
+  transform: translateX(4px);
+}
+
+.al-trust {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 40px;
+
+  color:
+    rgba(255, 255, 255, 0.24);
+
+  font-size: 10px;
+}
+
+.al-trust-line {
+  width: 28px;
+  height: 1px;
+
+  background:
+    rgba(255, 255, 255, 0.12);
+}
+
+
+/* =========================================================
+   NETWORK
+========================================================= */
+
+.al-network {
+  position: relative;
+
+  width: 100%;
+  height: 510px;
+
+  transform:
+    translate(
+      calc(var(--mouse-x, 0) * 5px),
+      calc(var(--mouse-y, 0) * 5px)
+    );
+
+  transition:
+    transform
+    0.8s
+    cubic-bezier(.2, .8, .2, 1);
+}
+
+.al-network-orb {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(75px);
+
+  pointer-events: none;
+}
+
+.al-orb-one {
+  width: 270px;
+  height: 270px;
+
+  top: 90px;
+  left: 130px;
+
+  background:
+    rgba(124, 58, 237, 0.16);
+
+  animation:
+    al-float
+    7s
+    ease-in-out
+    infinite;
+}
+
+.al-orb-two {
+  width: 200px;
+  height: 200px;
+
+  right: 30px;
+  bottom: 40px;
+
+  background:
+    rgba(6, 182, 212, 0.1);
+
+  animation:
+    al-float
+    9s
+    ease-in-out
+    infinite
+    reverse;
+}
+
+@keyframes al-float {
+  0%,
+  100% {
+    transform:
+      translate(0, 0);
+  }
+
+  50% {
+    transform:
+      translate(15px, -18px);
+  }
+}
+
+
+/* =========================================================
+   CONNECTIONS
+========================================================= */
+
+.al-connections {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 1;
+
+  overflow: visible;
+}
+
+.al-connections path {
+  fill: none;
+
+  stroke:
+    rgba(139, 92, 246, 0.35);
+
+  stroke-width: 1.2;
+
+  stroke-dasharray: 5 8;
+
+  animation:
+    al-flow
+    5s
+    linear
+    infinite;
+}
+
+@keyframes al-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -65;
+  }
+}
+
+
+/* =========================================================
+   CENTER NODE
+========================================================= */
+
+.al-center {
+  position: absolute;
+
+  z-index: 5;
+
+  top: 50%;
+  left: 50%;
+
+  width: 155px;
+  height: 155px;
+
+  transform:
+    translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.12);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 35% 25%,
+      rgba(139, 92, 246, 0.2),
+      rgba(255, 255, 255, 0.025) 65%
+    );
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 0 80px
+    rgba(124, 58, 237, 0.18),
+
+    inset 0 0 40px
+    rgba(255, 255, 255, 0.025);
+
+  animation:
+    al-center-float
+    5s
+    ease-in-out
+    infinite;
+}
+
+@keyframes al-center-float {
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate(-50%, -53%)
+      scale(1.025);
+  }
+}
+
+.al-center-logo {
+  width: 39px;
+  height: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #8b5cf6,
+      #06b6d4
+    );
+
+  font-weight: 900;
+
+  box-shadow:
+    0 8px 25px
+    rgba(124, 58, 237, 0.35);
+}
+
+.al-center strong {
+  font-size: 14px;
+}
+
+.al-center span {
+  color:
+    rgba(255, 255, 255, 0.4);
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   ARTIST NODES
+========================================================= */
+
+.al-node {
+  position: absolute;
+
+  z-index: 10;
+
+  width: 205px;
+
+  padding: 10px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.1);
+
+  border-radius: 14px;
+
+  background:
+    rgba(10, 10, 15, 0.84);
+
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 18px 45px
+    rgba(0, 0, 0, 0.35);
+
+  animation:
+    al-node-float
+    6s
+    ease-in-out
+    infinite;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.al-node:hover {
+  transform:
+    translateY(-6px)
+    scale(1.02);
+
+  border-color:
+    rgba(139, 92, 246, 0.4);
+}
+
+.al-node strong {
+  display: block;
+
+  color: white;
+
+  font-size: 11px;
+}
+
+.al-node span {
+  display: block;
+
+  margin-top: 3px;
+
+  color:
+    rgba(255, 255, 255, 0.38);
+
+  font-size: 9px;
+}
+
+.al-node i {
+  margin-left: auto;
+
+  color:
+    rgba(255, 255, 255, 0.3);
+
+  font-style: normal;
+}
+
+.al-avatar {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  color: white;
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.al-purple {
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #a78bfa
+    );
+}
+
+.al-blue {
+  background:
+    linear-gradient(
+      135deg,
+      #0891b2,
+      #67e8f9
+    );
+}
+
+.al-orange {
+  background:
+    linear-gradient(
+      135deg,
+      #ea580c,
+      #fdba74
+    );
+}
+
+.al-pink {
+  background:
+    linear-gradient(
+      135deg,
+      #db2777,
+      #f9a8d4
+    );
+}
+
+.al-node-one {
+  top: 35px;
+  left: 10px;
+}
+
+.al-node-two {
+  top: 45px;
+  right: 0;
+
+  animation-delay:
+    -1.5s;
+}
+
+.al-node-three {
+  bottom: 45px;
+  left: 0;
+
+  animation-delay:
+    -3s;
+}
+
+.al-node-four {
+  right: 20px;
+  bottom: 25px;
+
+  animation-delay:
+    -4.5s;
+}
+
+@keyframes al-node-float {
+  0%,
+  100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-8px);
+  }
+}
+
+
+/* =========================================================
+   DIFFERENCE SECTION
+========================================================= */
+
+.al-difference {
+  position: relative;
+  z-index: 3;
+
+  width:
+    min(
+      1180px,
+      calc(100% - 48px)
+    );
+
+  margin: 0 auto;
+
+  padding:
+    105px 0 65px;
+
+  border-top:
+    1px solid
+    rgba(255, 255, 255, 0.055);
+}
+
+.al-difference::before {
+  content: "";
+
+  position: absolute;
+
+  width: 700px;
+  height: 350px;
+
+  top: 0;
+  left: 50%;
+
+  transform:
+    translateX(-50%);
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(124, 58, 237, 0.1),
+      transparent 70%
+    );
+
+  filter: blur(40px);
+
+  pointer-events: none;
+}
+
+.al-section-label {
+  display: block;
+
+  margin-bottom: 18px;
+
+  color:
+    #a78bfa;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.16em;
+}
+
+.al-section-heading {
+  position: relative;
+
+  margin-bottom: 55px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 40px;
+}
+
+.al-section-heading h2 {
+  max-width: 900px;
+
+  margin: 0;
+
+  font-size:
+    clamp(
+      2.8rem,
+      5vw,
+      4.7rem
+    );
+
+  line-height: 0.97;
+
+  letter-spacing: -0.065em;
+}
+
+.al-muted {
+  color:
+    rgba(255, 255, 255, 0.28);
+}
+
+.al-section-heading em {
+  color:
+    #a78bfa;
+
+  font-style: normal;
+}
+
+.al-section-support {
+  max-width: 260px;
+
+  padding-bottom: 5px;
+
+  color:
+    rgba(255, 255, 255, 0.38);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   FEATURE GRID
+========================================================= */
+
+.al-feature-grid {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+
+  grid-template-columns:
+    1.15fr
+    0.925fr
+    0.925fr;
+
+  gap: 16px;
+}
+
+.al-card {
+  min-height: 470px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 24px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.08);
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.015)
+    );
+
+  box-shadow:
+    0 20px 50px
+    rgba(0, 0, 0, 0.12);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.al-card:hover {
+  transform:
+    translateY(-8px);
+
+  border-color:
+    rgba(139, 92, 246, 0.28);
+
+  box-shadow:
+    0 30px 80px
+    rgba(0, 0, 0, 0.3);
+}
+
+.al-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color:
+    rgba(255, 255, 255, 0.25);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+}
+
+.al-card-icon {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background:
+    rgba(139, 92, 246, 0.1);
+
+  color:
+    #c4b5fd;
+
+  font-size: 17px;
+}
+
+.al-card-visual {
+  height: 245px;
+
+  margin:
+    8px -5px
+    20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+
+/* =========================================================
+   PROFILE CARD
+========================================================= */
+
+.al-profile {
+  width: 225px;
+
+  padding: 20px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.1);
+
+  border-radius: 17px;
+
+  background:
+    rgba(8, 8, 12, 0.82);
+
+  box-shadow:
+    0 20px 60px
+    rgba(0, 0, 0, 0.4);
+
+  transform:
+    rotate(-3deg);
+
+  transition:
+    transform 0.4s ease;
+}
+
+.al-card:hover .al-profile {
+  transform:
+    rotate(0)
+    translateY(-5px);
+}
+
+.al-profile-avatar {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 12px;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #22d3ee
+    );
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.al-profile-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.al-profile-role {
+  margin-top: 3px;
+
+  color:
+    rgba(255, 255, 255, 0.4);
+
+  font-size: 10px;
+}
+
+.al-tags {
+  display: flex;
+
+  gap: 5px;
+
+  margin-top: 15px;
+}
+
+.al-tags span {
+  padding: 5px 7px;
+
+  border-radius: 6px;
+
+  background:
+    rgba(139, 92, 246, 0.1);
+
+  color:
+    #c4b5fd;
+
+  font-size: 8px;
+}
+
+.al-looking {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+
+  margin-top: 15px;
+  padding-top: 12px;
+
+  border-top:
+    1px solid
+    rgba(255, 255, 255, 0.07);
+}
+
+.al-looking small {
+  color:
+    rgba(255, 255, 255, 0.25);
+
+  font-size: 7px;
+
+  letter-spacing: 0.1em;
+}
+
+.al-looking strong {
+  font-size: 9px;
+}
+
+
+/* =========================================================
+   SEARCH VISUAL
+========================================================= */
+
+.al-search-visual {
+  flex-direction: column;
+
+  gap: 9px;
+}
+
+.al-search {
+  width: 90%;
+
+  padding: 11px;
+
+  display: flex;
+  align-items: center;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.1);
+
+  border-radius: 10px;
+
+  background:
+    rgba(0, 0, 0, 0.25);
+
+  color:
+    rgba(255, 255, 255, 0.6);
+
+  font-size: 10px;
+}
+
+.al-search-icon {
+  margin-right: 8px;
+
+  font-size: 15px;
+}
+
+.al-cursor {
+  width: 1px;
+  height: 12px;
+
+  margin-left: 3px;
+
+  background:
+    #a78bfa;
+
+  animation:
+    al-blink
+    1s
+    infinite;
+}
+
+@keyframes al-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.al-result {
+  width: 90%;
+
+  display: flex;
+  align-items: center;
+
+  padding: 9px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.06);
+
+  border-radius: 10px;
+
+  background:
+    rgba(255, 255, 255, 0.025);
+}
+
+.al-result-avatar {
+  width: 32px;
+  height: 32px;
+
+  margin-right: 9px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #c084fc
+    );
+
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.al-result-avatar.two {
+  background:
+    linear-gradient(
+      135deg,
+      #0891b2,
+      #67e8f9
+    );
+}
+
+.al-result strong {
+  display: block;
+
+  font-size: 9px;
+}
+
+.al-result-info {
+  color:
+    rgba(255, 255, 255, 0.32);
+
+  font-size: 7px;
+}
+
+.al-match {
+  margin-left: auto;
+
+  color:
+    #67e8f9;
+
+  font-size: 8px;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   ARTWORK
+========================================================= */
+
+.al-work-piece {
+  position: absolute;
+
+  width: 105px;
+  height: 135px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  color: white;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+
+  box-shadow:
+    0 15px 35px
+    rgba(0, 0, 0, 0.35);
+
+  transition:
+    transform 0.4s ease;
+}
+
+.al-work-one {
+  background:
+    linear-gradient(
+      145deg,
+      #312e81,
+      #8b5cf6
+    );
+
+  transform:
+    rotate(-12deg)
+    translate(-25px, 5px);
+}
+
+.al-work-two {
+  z-index: 2;
+
+  background:
+    linear-gradient(
+      145deg,
+      #164e63,
+      #22d3ee
+    );
+
+  transform:
+    rotate(5deg)
+    translate(25px, -5px);
+}
+
+.al-work-three {
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      145deg,
+      #7c2d12,
+      #fb923c
+    );
+
+  transform:
+    rotate(15deg)
+    translate(60px, 30px);
+}
+
+.al-card:hover .al-work-one {
+  transform:
+    rotate(-16deg)
+    translate(-35px, 0);
+}
+
+.al-card:hover .al-work-two {
+  transform:
+    rotate(4deg)
+    translate(20px, -10px);
+}
+
+.al-card:hover .al-work-three {
+  transform:
+    rotate(18deg)
+    translate(65px, 35px);
+}
+
+.al-work-meta {
+  position: absolute;
+
+  bottom: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 3px;
+}
+
+.al-work-meta span {
+  color:
+    rgba(255, 255, 255, 0.25);
+
+  font-size: 7px;
+
+  letter-spacing: 0.12em;
+}
+
+.al-work-meta strong {
+  color:
+    rgba(255, 255, 255, 0.55);
+
+  font-size: 8px;
+}
+
+
+/* =========================================================
+   CARD TEXT
+========================================================= */
+
+.al-card h3 {
+  margin: 0 0 10px;
+
+  font-size: 20px;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.03em;
+}
+
+.al-card p {
+  margin: 0;
+
+  color:
+    rgba(255, 255, 255, 0.43);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   FINAL CTA
+========================================================= */
+
+.al-final {
+  position: relative;
+  z-index: 3;
+
+  width:
+    min(
+      900px,
+      calc(100% - 48px)
+    );
+
+  margin:
+    100px auto;
+
+  padding:
+    95px 40px;
+
+  text-align: center;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.08);
+
+  border-radius: 30px;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(139, 92, 246, 0.15),
+      transparent 60%
+    ),
+    rgba(255, 255, 255, 0.025);
+
+  box-shadow:
+    0 30px 100px
+    rgba(0, 0, 0, 0.2);
+}
+
+.al-final::before {
+  content: "";
+
+  position: absolute;
+
+  width: 500px;
+  height: 200px;
+
+  top: -80px;
+  left: 50%;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    rgba(124, 58, 237, 0.16);
+
+  filter: blur(70px);
+
+  pointer-events: none;
+}
+
+.al-final h2 {
+  position: relative;
+
+  max-width: 720px;
+
+  margin:
+    0 auto 20px;
+
+  font-size:
+    clamp(
+      2.7rem,
+      5vw,
+      4.5rem
+    );
+
+  line-height: 0.98;
+
+  letter-spacing: -0.065em;
+}
+
+.al-final h2 span {
+  background:
+    linear-gradient(
+      100deg,
+      #a78bfa,
+      #22d3ee
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+.al-final p {
+  position: relative;
+
+  max-width: 530px;
+
+  margin:
+    0 auto 30px;
+
+  color:
+    rgba(255, 255, 255, 0.43);
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+.al-final a {
+  position: relative;
+
+  text-decoration: none;
+}
+
+.al-final-note {
+  margin-top: 15px;
+
+  color:
+    rgba(255, 255, 255, 0.22);
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.al-footer {
+  position: relative;
+  z-index: 3;
+
+  width:
+    min(
+      1180px,
+      calc(100% - 48px)
+    );
+
+  margin: 0 auto;
+
+  padding:
+    25px 0 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-top:
+    1px solid
+    rgba(255, 255, 255, 0.06);
+
+  color:
+    rgba(255, 255, 255, 0.25);
+
+  font-size: 10px;
+}
+
+.al-footer-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color:
+    rgba(255, 255, 255, 0.65);
+}
+
+.al-footer-brand .al-logo {
+  width: 27px;
+  height: 27px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+}
+
+.al-footer-links {
+  display: flex;
+
+  gap: 18px;
+}
+
+.al-footer-links a {
+  color:
+    rgba(255, 255, 255, 0.3);
+
+  text-decoration: none;
+}
+
+.al-footer-links a:hover {
+  color: white;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+  .al-nav-links {
+    display: none;
+  }
+
+  .al-hero {
+    grid-template-columns: 1fr;
+
+    padding:
+      80px 0 30px;
+
+    min-height: auto;
+  }
+
+  .al-hero-copy {
+    text-align: center;
+  }
+
+  .al-hero-title,
+  .al-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .al-actions,
+  .al-trust {
+    justify-content: center;
+  }
+
+  .al-network {
+    max-width: 650px;
+
+    margin: 0 auto;
+  }
+
+  .al-section-heading {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .al-section-support {
+    max-width: 500px;
+  }
+
+  .al-feature-grid {
+    grid-template-columns:
+      1fr 1fr;
+  }
+
+  .al-card-large {
+    grid-column:
+      span 2;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+  .al-nav {
+    width:
+      calc(100% - 32px);
+  }
+
+  .al-login {
+    display: none;
+  }
+
+  .al-hero {
+    width:
+      calc(100% - 32px);
+
+    padding-top: 60px;
+  }
+
+  .al-hero-title {
+    font-size:
+      clamp(
+        3.4rem,
+        16vw,
+        5rem
+      );
+  }
+
+  .al-description {
+    font-size: 14px;
+  }
+
+  .al-actions {
+    flex-direction: column;
+  }
+
+  .al-actions a:first-child {
+    width: 100%;
+  }
+
+  .al-actions button {
+    width: 100%;
+  }
+
+  .al-trust {
+    display: none;
+  }
+
+  .al-network {
+    height: 440px;
+
+    transform: none;
+  }
+
+  .al-center {
+    width: 115px;
+    height: 115px;
+  }
+
+  .al-center-logo {
+    width: 31px;
+    height: 31px;
+  }
+
+  .al-node {
+    width: 150px;
+
+    padding: 7px;
+
+    border-radius: 11px;
+  }
+
+  .al-node strong {
+    font-size: 9px;
+  }
+
+  .al-node span {
+    font-size: 7px;
+  }
+
+  .al-avatar {
+    width: 31px;
+    height: 31px;
+  }
+
+  .al-node-one {
+    top: 20px;
+    left: 0;
+  }
+
+  .al-node-two {
+    top: 35px;
+    right: 0;
+  }
+
+  .al-node-three {
+    bottom: 30px;
+    left: 0;
+  }
+
+  .al-node-four {
+    right: 0;
+    bottom: 20px;
+  }
+
+  .al-difference {
+    width:
+      calc(100% - 32px);
+
+    padding-top: 75px;
+  }
+
+  .al-section-heading h2 {
+    font-size: 2.65rem;
+  }
+
+  .al-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .al-card-large {
+    grid-column: auto;
+  }
+
+  .al-card {
+    min-height: 450px;
+  }
+
+  .al-final {
+    width:
+      calc(100% - 32px);
+
+    padding:
+      70px 22px;
+
+    margin:
+      75px auto;
+  }
+
+  .al-final h2 {
+    font-size: 2.65rem;
+  }
+
+  .al-footer {
+    width:
+      calc(100% - 32px);
+
+    flex-wrap: wrap;
+
+    gap: 18px;
+  }
+
+  .al-footer-links {
+    width: 100%;
+  }
+}

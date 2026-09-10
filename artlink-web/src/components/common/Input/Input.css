@@ -1,0 +1,99 @@
+.artlink-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.artlink-input-container--full-width {
+  width: 100%;
+}
+
+.artlink-input-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.artlink-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.artlink-input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.artlink-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.artlink-input:hover:not(:disabled) {
+  border-color: var(--color-text-tertiary);
+}
+
+.artlink-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+.artlink-input:disabled {
+  background: var(--color-surface-light);
+  color: var(--color-text-tertiary);
+  cursor: not-allowed;
+}
+
+/* Icons */
+.artlink-input-icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  pointer-events: none; /* Let clicks pass through to input */
+}
+
+.artlink-input-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.artlink-input-icon--left {
+  left: var(--space-3);
+}
+
+.artlink-input-icon--right {
+  right: var(--space-3);
+}
+
+.artlink-input--with-left-icon {
+  padding-left: calc(var(--space-3) * 2 + 18px);
+}
+
+.artlink-input--with-right-icon {
+  padding-right: calc(var(--space-3) * 2 + 18px);
+}
+
+/* Error State */
+.artlink-input-container--error .artlink-input {
+  border-color: var(--color-error);
+}
+
+.artlink-input-container--error .artlink-input:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.artlink-input-error-text {
+  font-size: var(--font-size-xs);
+  color: var(--color-error);
+  margin-top: 2px;
+}

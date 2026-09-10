@@ -1,0 +1,38 @@
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.post-grid__item {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  padding: 0;
+  background: var(--color-surface-light);
+}
+
+.post-grid__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-grid__overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: white;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+  text-align: left;
+}
+
+@media (max-width: 767px) {
+  .post-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
